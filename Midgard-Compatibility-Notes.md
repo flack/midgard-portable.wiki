@@ -29,8 +29,7 @@ Known Issues & Limitations
    Currently, midgard-portable works around this by only registering one of the colliding classes which collects
    all properties of all affected classes. The others are then converted into aliases. This means that
    if you have e.g. `midgard_person` and `org_openpsa_person` schemas, you only get one entity class containing
-   the properties of both classes, and an a class alias for the second name. Which class becomes the actual class
-   depends on the order the files are read, so for all practical purposes, it's random right now.
+   the properties of both classes, and an a class alias for the second name. The classes are sorted alphabetically before merging, the first one will become the actual class and the rest will be aliases.
 
    For the collected properties, some limitations apply: For example, if two MgdSchema classes using the same DB table
    both define a property with the PHP name `myfield`, but they both point to a different `dbfield`, one of them
